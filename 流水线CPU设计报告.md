@@ -3,7 +3,18 @@
 ## 一、模块设计
 
 其实流水线有一个好处，就是层次化很清晰（在不考虑冲突的时候），每一个小块的代码比单周期的CPU要简单。整个CPU分成9个模块：
-
+```
+U1 : Pipeline_CPU (SCPU_Pipeline.v)
+  Write_Back : Pipeline_WB (Pipeline_WB.v)
+  MEM_WB : MEM_reg_WB (MEM_reg_WB.v), 
+  Memory_Access : Pipeline_MEM (Pipeline_MEM.v), 
+  EX_MEM : EX_reg_MEM (EX_reg_MEM.v), 
+  Excecute : Pipeline_EX (Pipeline_EX.v), 
+  ID_EX : ID_reg_EX (ID_reg_EX.v), 
+  Instruction_Decode : Pipeline_ID (Pipeline_ID.v), 
+  IF_ID : IF_reg_ID (IF_reg_ID.v), 
+  Instruction_Fetch : Pipeline_IF (Pipeline_IF.v)
+```
 ### 1.1 Instruction Fetch
 
 在这个阶段我们要做的事情其实很简单，一个是更新`next PC`，一个是根据`current PC`取指令。由于CPU和存储指令的ROM是分开的，所以我们只需要更新PC就好了，然后把当前的PC传出去给ROM。
